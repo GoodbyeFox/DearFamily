@@ -1,6 +1,8 @@
 # 家人们
 
-一款原创中文网页解谜游戏，东南亚电诈园区题材，带一点恐怖和讽刺，也带一点警示。纯静态页面，打开浏览器就能玩。
+「长夜三部曲」第三部。一款原创中文网页解谜游戏，东南亚电诈园区题材，带一点恐怖和讽刺，也带一点警示，剧情、代码和画面全部由 AI 编写。纯静态页面，打开浏览器就能玩。
+
+**在线试玩：<https://goodbyefox.github.io/DearFamily/>**
 
 > 2026 年 2 月 10 日，小年夜，晚上七点四十。
 > 你叫许小禾，放寒假在家。哥哥去“做客服”三个月了，说是月入过万，电话却越来越少。
@@ -21,13 +23,25 @@
 
 建议用电脑上的 Chrome 或 Edge 玩，窗口尽量开大。
 
+## 长夜三部曲
+
+三个晚上，三台电脑，每次都只有你一个人。
+
+三款游戏是同一种玩法：一张仿 Windows 的桌面，文件、网页、邮件、聊天记录随便翻，没有人告诉你该怎么做，你做的每个决定都会跟到结局。讲的都是屏幕另一头，那些把人当生意做的行当。
+
+| | 游戏 | 那个晚上 | 桌面 | 结局 | 一局 | 链接 |
+|---|---|---|---|---|---|---|
+| 一 | [《查无此帖》](https://github.com/GoodbyeFox/PostNotFound) | 2009 年 6 月 12 日，一家“网络信息服务公司”的夜班 | Windows XP | 6 个 | 2–3 小时 | [在线试玩](https://goodbyefox.github.io/PostNotFound/) · [仓库](https://github.com/GoodbyeFox/PostNotFound) |
+| 二 | [《对方正在输入…》](https://github.com/GoodbyeFox/GameTyping) | 2026 年 12 月 21 日冬至前夜，一家“数字亲人”公司的夜班 | Windows 11 | 8 个 | 2–3 小时 | [在线试玩](https://goodbyefox.github.io/GameTyping/) · [仓库](https://github.com/GoodbyeFox/GameTyping) |
+| 三 | **《家人们》**（本作） | 2026 年 2 月 10 日小年夜，家里那台共用的电脑 | Windows 11 | 8 个 | 1–2 小时 | [在线试玩](https://goodbyefox.github.io/DearFamily/) · [仓库](https://github.com/GoodbyeFox/DearFamily) |
+
+三款都能单独玩，顺序随意。前两款发生在同一座城市，相隔十七年，玩过第一款的话，会在第二款里认出一些名字；第三款是一个独立的故事。
+
 ## 在线部署（GitHub Pages）
 
 1. 把本目录的全部文件放到仓库根目录并推送。
 2. 仓库 Settings → Pages → Source 选 `Deploy from a branch`，分支选 `main`，目录选 `/ (root)`。
 3. 等一两分钟，访问 `https://<用户名>.github.io/<仓库名>/`。
-
-在线试玩：https://goodbyefox.github.io/DearFamily/
 
 ## 本地运行
 
@@ -52,13 +66,6 @@ game.css                      游戏样式
 data/                         文件系统、网站、邮件、聊天、剧情蓝图等内容（含剧透，想玩的话先别翻）
 img/                          图片
 ```
-
-## 同系列
-
-- 《查无此帖》：https://github.com/GoodbyeFox/PostNotFound
-- 《对方正在输入…》：https://github.com/GoodbyeFox/GameTyping
-
-这一款的故事和前两款没有关联，可以单独玩。
 
 ## 说明
 
