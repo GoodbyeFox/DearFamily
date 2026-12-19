@@ -1,0 +1,4 @@
+/* 《家人们》主程序自己的样式 */
+.jr-ping{min-width:300px;line-height:1.6}
+.jr-ping p{margin:8px 0;padding:10px 12px;background:#fff4f2;border-left:3px solid #d93025;font-size:15px}
+.jr-ping small{color:#888}

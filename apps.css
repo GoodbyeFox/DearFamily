@@ -1,0 +1,113 @@
+/* =====================================================================
+   《家人们》 apps.css —— apps.js 的样式（反诈手册、便笺）。全部以 .ja- 开头，不写全局选择器。
+   颜色、圆角都取现代皮肤的 --wkm-* 变量；逗号后面的回退值只是给经典皮肤兜底。
+   框架有 .wk button{font:inherit;color:inherit}（权重 0,1,1）：落在 button 上的基础规则
+   把类名写两遍抬到 0,2,0。
+   ===================================================================== */
+.ja-w{
+  --ja-ui:var(--wk-ui,"Segoe UI","Microsoft YaHei UI","PingFang SC","Noto Sans SC",sans-serif);
+  --ja-text:var(--wkm-text,#1b1b1b); --ja-text2:var(--wkm-text-2,#5c5c5c); --ja-text3:var(--wkm-text-3,#8a8a8a);
+  --ja-accent:var(--wkm-accent,#0067c0);
+  --ja-bg:var(--wkm-bg,#f3f3f3); --ja-card:var(--wkm-card,#fff); --ja-layer:var(--wkm-layer,#f9f9f9);
+  --ja-line:var(--wkm-stroke,rgba(0,0,0,.08)); --ja-line2:var(--wkm-stroke-2,rgba(0,0,0,.16));
+  --ja-hover:var(--wkm-hover,rgba(0,0,0,.05)); --ja-press:var(--wkm-press,rgba(0,0,0,.08));
+  --ja-ok:var(--wkm-ok,#0f7b0f); --ja-err:var(--wkm-err,#c42b1c);
+  --ja-r:var(--wkm-radius,8px); --ja-rs:var(--wkm-radius-s,4px);
+}
+
+/* =====================================================================
+   反诈手册
+   ===================================================================== */
+.ja-hb{flex:1;min-height:0;display:flex;flex-direction:column;container-type:inline-size;background:var(--ja-bg);color:var(--ja-text);font:13px/1.5 var(--ja-ui)}
+
+.ja-hb-main{flex:1;min-height:0;display:flex}
+
+/* 左：已收集 n / 12 + 十二格，下面是条目列表 */
+.ja-hb-side{flex:none;width:240px;min-height:0;display:flex;flex-direction:column;border-right:1px solid var(--ja-line);background:var(--ja-layer)}
+.ja-hb-top{flex:none;padding:14px 18px 10px}
+.ja-hb-cnt{display:block;color:var(--ja-text2);font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ja-hb-cnt b{color:var(--ja-text);font-size:14px;font-weight:600}
+.ja-hb-bar{display:flex;gap:2px;margin-top:7px}
+.ja-hb-bar i{flex:1;height:4px;border-radius:2px;background:var(--ja-line2);transition:background .2s}
+.ja-hb-bar i.on{background:var(--ja-accent)}
+.ja-hb-bar.full i.on{background:var(--ja-ok)}
+.ja-hb-list{flex:1;min-height:0;display:flex;flex-direction:column;gap:2px;padding:2px 6px 8px;overflow-y:auto}
+.ja-hb-it.ja-hb-it{position:relative;flex:none;display:flex;align-items:flex-start;gap:8px;width:100%;box-sizing:border-box;min-height:34px;padding:7px 10px 7px 12px;border:0;border-radius:var(--ja-rs);background:transparent;color:var(--ja-text);font:13px/1.5 var(--ja-ui);text-align:left;cursor:default}
+.ja-hb-it.ja-hb-it:hover{background:var(--ja-hover)}
+.ja-hb-it.ja-hb-it.sel{background:var(--ja-press)}
+.ja-hb-it.sel::before{content:"";position:absolute;left:0;top:9px;bottom:9px;width:3px;border-radius:2px;background:var(--ja-accent)}
+.ja-hb-n{flex:none;width:17px;color:var(--ja-text3);font-size:11px;line-height:20px;font-variant-numeric:tabular-nums}
+.ja-hb-t{flex:1;min-width:0;overflow-wrap:anywhere}
+.ja-hb-it.sel .ja-hb-t{font-weight:600}
+.ja-hb-it.ja-hb-it.off{color:var(--ja-text3)}
+.ja-hb-it.off .ja-hb-t{letter-spacing:.08em;font-weight:400}
+.ja-hb-lk{flex:none;width:12px;height:12px;margin-top:4px;opacity:.75}
+.ja-hb-lk>svg{display:block;width:100%;height:100%}
+.ja-hb-dot{flex:none;width:7px;height:7px;margin-top:7px;border-radius:50%;background:var(--ja-accent)}
+
+/* 右：内容 */
+.ja-hb-page{flex:1;min-width:0;overflow-y:auto;background:var(--ja-card)}
+.ja-hb-art{box-sizing:border-box;max-width:640px;padding:24px 32px 30px}
+.ja-hb-no{display:block;color:var(--ja-text3);font-size:12px;font-variant-numeric:tabular-nums}
+.ja-hb-h h2{margin:3px 0 0;font:600 22px/1.35 var(--ja-ui);color:var(--ja-text)}
+.ja-sec{margin-top:22px}
+.ja-sec h3{display:flex;align-items:center;gap:8px;margin:0 0 10px;font:600 13px/1.2 var(--ja-ui);color:var(--ja-text2)}
+.ja-sec h3::before{content:"";flex:none;width:3px;height:13px;border-radius:2px;background:var(--ja-text3)}
+.ja-bad h3::before{background:var(--ja-err)}
+.ja-act h3::before{background:var(--ja-ok)}
+
+/* 他们怎么说：做成对方发来的气泡 */
+.ja-q{box-sizing:border-box;width:fit-content;max-width:100%;margin:0 0 8px;padding:9px 14px;border:1px solid var(--ja-line);border-radius:3px 13px 13px 13px;background:var(--ja-bg);font-size:14px;line-height:1.6;color:var(--ja-text)}
+.ja-q small{display:block;margin-top:1px;color:var(--ja-text3);font-size:12px}
+
+/* 哪里不对 / 该怎么办 */
+.ja-sec ul{margin:0;padding:0;list-style:none}
+.ja-sec li{position:relative;margin:0 0 8px;padding-left:27px;font-size:14px;line-height:1.65;color:var(--ja-text)}
+.ja-sec li:last-child{margin-bottom:0}
+.ja-sec li::before{content:"";position:absolute;left:0;top:3px;width:17px;height:17px;border-radius:50%;background:center/11px 11px no-repeat}
+.ja-bad li::before{background-color:#fde7e9;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 3l6 6M9 3l-6 6' stroke='%23c42b1c' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E")}
+.ja-act li::before{background-color:#dff6dd;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.6 6.3l2.3 2.3 4.5-4.9' fill='none' stroke='%230f7b0f' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+
+/* 第 12 条的电话卡片 */
+.ja-tels{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:10px;margin:0 0 16px}
+.ja-tel{display:flex;flex-direction:column;padding:12px 14px 13px;border:1px solid var(--ja-line2);border-radius:var(--ja-r);background:var(--ja-card)}
+.ja-tel b{font:600 26px/1.15 var(--ja-ui);font-variant-numeric:tabular-nums;color:var(--ja-accent)}
+.ja-tel i{margin-top:3px;font-style:normal;font-size:13px;font-weight:600;color:var(--ja-text)}
+.ja-tel span{margin-top:6px;color:var(--ja-text2);font-size:12.5px;line-height:1.6}
+.ja-tel em{margin-top:8px;padding-top:7px;border-top:1px solid var(--ja-line);font-style:normal;font-size:12.5px;line-height:1.5;color:var(--ja-text2)}
+.ja-tel u{display:block;text-decoration:none;white-space:nowrap;color:var(--ja-text);font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+
+/* 空的 / 还没有的 */
+.ja-hb-none{box-sizing:border-box;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:24px;color:var(--ja-text3);text-align:center}
+.ja-hb-biglock{width:38px;height:38px;margin-bottom:8px;color:var(--ja-line2)}
+.ja-hb-biglock>svg{display:block;width:100%;height:100%}
+.ja-hb-none b{color:var(--ja-text2);font-size:15px;font-weight:600}
+.ja-hb-none span{font-size:13px}
+
+.ja-hb-foot{flex:none;padding:7px 16px;border-top:1px solid var(--ja-line);background:var(--ja-layer);color:var(--ja-text2);font-size:12px}
+.ja-hb-foot b{color:var(--ja-text);font-weight:600;font-variant-numeric:tabular-nums}
+
+/* 窄（手机，或者把窗口拖窄了）：列表横到上面 */
+@container (max-width:600px){
+  .ja-hb-main{flex-direction:column}
+  .ja-hb-side{width:auto;border-right:0;border-bottom:1px solid var(--ja-line)}
+  .ja-hb-top{display:flex;align-items:center;gap:12px;padding:10px 14px 4px}
+  .ja-hb-bar{flex:1;margin-top:0}
+  .ja-hb-list{flex:none;flex-direction:row;gap:4px;padding:4px 8px 6px;overflow-x:auto;overflow-y:hidden}
+  .ja-hb-it.ja-hb-it{width:auto;align-items:center;padding:6px 10px;white-space:nowrap}
+  .ja-hb-it.sel::before{left:10px;right:10px;top:auto;bottom:0;width:auto;height:3px}
+  .ja-hb-lk,.ja-hb-dot{margin-top:0}
+  .ja-hb-art{padding:18px 18px 26px}
+}
+
+/* =====================================================================
+   便笺：一张黄纸
+   ===================================================================== */
+.ja-w-note.ja-w-note .wk-wb{background:#fff7d1}
+body.wk-modern .ja-w-note.ja-w-note .wk-tb,
+body.wk-modern .ja-w-note.ja-w-note:not(.wk-act) .wk-tb{background:#fff2ab;box-shadow:none}
+body.wk-modern .ja-w-note.ja-w-note .wk-tt,
+body.wk-modern .ja-w-note.ja-w-note:not(.wk-act) .wk-tt{color:#6b5a14}
+.ja-note{padding:4px 18px 14px;background:#fff7d1;color:#34301f;font:17px/1.7 "KaiTi","STKaiti","Kaiti SC","楷体",var(--ja-ui)}
+.ja-note p{margin:0;padding:12px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.ja-note p+p{border-top:1px dashed rgba(122,98,10,.3)}
